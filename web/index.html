@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- `interactive-widget=resizes-visual`: la tastiera copre l'app senza
+         ridurre il layout viewport. Così la nav in basso resta dietro la
+         tastiera (invece di risalire sopra i pannelli) e `--kb-inset` può
+         compensare l'altezza della tastiera per gli elementi ancorati. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual" />
+    <meta name="theme-color" content="#08090d" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- Niente `apple-mobile-web-app-status-bar-style`: da iOS 26 `black-translucent`
+         fa disegnare al sistema un velo sfocato sulla status bar, non rimovibile
+         via CSS. Senza il meta la status bar è opaca e prende il colore del primo
+         elemento sticky/fixed opaco in cima (l'header). Viene letto all'installazione:
+         per applicarlo va rimossa e riaggiunta l'icona dalla Home. -->
+    <meta name="apple-mobile-web-app-title" content="Quota" />
+    <meta name="description" content="Quota — le spese di casa, in pari. App self-hosted per dividere le spese." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Quota — Le spese di casa, in pari</title>
+    <style>
+      /* Splash di avvio: visibile subito, prima che il bundle JS sia scaricato
+         e React monti. React sostituisce il contenuto di #root al primo render. */
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        background: #08090d;
+        color: #c9f24d;
+        font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+      }
+      #boot .boot-dot {
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 9999px;
+        background: #c9f24d;
+        animation: boot-pulse 1.1s ease-in-out infinite;
+      }
+      @keyframes boot-pulse {
+        0%,
+        100% {
+          opacity: 0.25;
+          transform: scale(0.8);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .boot-dot {
+          animation: none;
+          opacity: 0.8;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot" role="status" aria-live="polite">
+        <span class="boot-dot" aria-hidden="true"></span>
+        <span>Quota</span>
+      </div>
+    </div>
+    <noscript>
+      <p style="color: #f0f4e8; font-family: system-ui, sans-serif; padding: 2rem; text-align: center">
+        Quota richiede JavaScript per funzionare.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+# Dependencies, builds and local tools
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.vscode/
+.idea/
+.zed/
+.visual-check/
+.graphify-venv/
+graphify-out/
+AUDIT.md
+
+# Private configuration, keys and local media
+.env
+.env.*
+!.env.example
+.npmrc
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+secrets/
+web/public/backdrop-couple.webp
+
+# Local state and exports
+data/
+backups/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db.gz
+*.sql
+*.bak
+*.csv

@@ -1,0 +1,10 @@
+[Unit]
+Description=Quota — backup del database
+Wants=quota.service
+After=quota.service
+
+[Service]
+Type=oneshot
+User=deploy
+Group=deploy
+ExecStart=/opt/quota/deploy/backup.sh

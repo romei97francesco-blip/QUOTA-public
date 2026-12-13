@@ -1,0 +1,28 @@
+[Unit]
+Description=Quota — spese condivise
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=deploy
+Group=deploy
+WorkingDirectory=/opt/quota
+# Se questo file esiste, l'app non parte: usato durante un ripristino manuale.
+ConditionPathExists=!/var/lib/quota/maintenance
+Environment=NODE_ENV=production
+Environment=PORT=8787
+Environment=DATA_DIR=/var/lib/quota
+Environment=COOKIE_SECURE=true
+Environment=TRUST_PROXY=loopback
+ExecStart=/opt/node22/bin/node /opt/quota/server/dist/index.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/quota
+
+[Install]
+WantedBy=multi-user.target

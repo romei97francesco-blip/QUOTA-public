@@ -1,0 +1,9 @@
+[Unit]
+Description=Quota — backup giornaliero del database
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

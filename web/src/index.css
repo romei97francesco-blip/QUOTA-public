@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Geist Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── Ink canvas ───────────────────────────────────────────────────── */
+  --color-canvas: #08090d;
+  --color-canvas-deep: #050609;
+  --color-surface: #101218;
+  --color-surface-muted: #181b23;
+  --color-ink: #f5f6f8;
+  --color-ink-soft: #c6cad4;
+  --color-muted: #8b909e;
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-line-strong: rgba(255, 255, 255, 0.18);
+
+  /* Electric lime — the signature accent */
+  --color-primary: #c9f24d;
+  --color-primary-hover: #d8ff6e;
+  --color-primary-soft: rgba(201, 242, 77, 0.13);
+  --color-primary-ink: #e4ff9e;
+  --color-primary-foreground: #151a05;
+
+  /* Violet counterpoint */
+  --color-accent: #8f7dff;
+  --color-accent-soft: rgba(143, 125, 255, 0.16);
+  --color-accent-ink: #c3b8ff;
+
+  --color-positive: #5ee6a8;
+  --color-positive-soft: rgba(94, 230, 168, 0.14);
+  --color-negative: #ff7a6b;
+  --color-negative-soft: rgba(255, 122, 107, 0.14);
+  --color-negative-foreground: #2a0a06;
+  --color-warm: #ffb86b;
+
+  --shadow-soft: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+  --shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 30px 60px -30px rgba(0, 0, 0, 0.95);
+  --shadow-glow: 0 0 0 1px rgba(201, 242, 77, 0.25), 0 18px 40px -18px rgba(201, 242, 77, 0.45);
+  --shadow-hard: 4px 4px 0 0 rgba(0, 0, 0, 0.55);
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-aurora: aurora 22s ease-in-out infinite alternate;
+  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 2.8s linear infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-sheen: sheen 9s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes aurora {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -4%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-4%, 5%, 0) scale(1.08);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* A slow diagonal light sweep across hero panels. */
+@keyframes sheen {
+  0% {
+    transform: translateX(-160%) skewX(-14deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  55% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(360%) skewX(-14deg);
+    opacity: 0;
+  }
+}
+
+/* Bars grow from their origin on mount. */
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  color-scheme: dark;
+  background-color: var(--color-canvas);
+  height: 100%;
+  height: 100dvh;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+button,
+a,
+[role="button"],
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  height: 100dvh;
+  /* Il colore di base sta su `html`: se lo impostassimo anche qui, il body
+     dipingerebbe uno sfondo opaco sopra il <Backdrop> (fixed, z-index -10),
+     nascondendo l'aurora e la rete animata. Con `html` colorato e `body`
+     trasparente il backdrop resta visibile e la canvas ha comunque il suo
+     colore di base (status bar, overscroll). */
+  background-color: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* ── Tastiera virtuale ────────────────────────────────────────────────
+   Il viewport usa `interactive-widget=resizes-visual`: la tastiera copre
+   l'app senza ridurre il layout viewport. `--kb-inset` è quindi l'altezza
+   della tastiera da compensare per gli elementi `fixed` ancorati in basso;
+   `data-keyboard` è impostato da `useKeyboardInset`. I pannelli ancorati in
+   basso si appoggiano sopra la tastiera invece di finire dietro e tagliare
+   il contenuto.
+
+   `--kb-overlay` riserva lo spazio della barra di autofill che Chrome
+   disegna sopra la tastiera ("Inserisci info" con frecce e spunta). È UI
+   del browser, non stilizzabile né rimovibile dalla pagina: senza questo
+   margine coprirebbe il fondo del pannello (checkbox e pulsanti). */
+:root {
+  --kb-inset: 0px;
+  --kb-overlay: 0px;
+  /* Altezza dell'header sticky (h-16 + bordo) più la safe area in alto:
+     i pannelli ancorati in basso non devono mai salire sopra di esso. */
+  --header-h: calc(4rem + 1px + env(safe-area-inset-top));
+}
+
+html[data-keyboard='true'] {
+  --kb-overlay: 4rem;
+}
+
+html[data-keyboard='true'] .kb-panel {
+  bottom: calc(var(--kb-inset) + var(--kb-overlay) + 0.75rem);
+  max-height: calc(
+    100dvh - var(--kb-inset) - var(--kb-overlay) - var(--header-h) - 1.5rem
+  );
+}
+
+html[data-keyboard='true'] .kb-sheet-host {
+  padding-bottom: calc(var(--kb-inset) + var(--kb-overlay));
+}
+
+html[data-keyboard='true'] .kb-sheet-host > [role='dialog'] {
+  max-height: calc(100dvh - var(--kb-inset) - var(--kb-overlay) - 1rem);
+}
+
+/* Con la tastiera aperta la nav in basso è coperta dalla tastiera
+   (`resizes-visual`) oppure, se il browser riduce comunque il layout,
+   risalirebbe sopra i pannelli: in entrambi i casi non serve e la nascondiamo.
+   `:has(input:focus)` copre iOS, dove gli eventi di `visualViewport` non sono
+   affidabili e `data-keyboard` può non scattare: un campo di testo in focus
+   implica la tastiera aperta. */
+html[data-keyboard='true'] .kb-nav,
+html:has(input:focus, textarea:focus, select:focus) .kb-nav {
+  display: none;
+}
+
+/* iOS Home Screen app (standalone): senza `apple-mobile-web-app-status-bar-style`
+   la status bar è opaca e il layout viewport parte sotto di essa, quindi
+   `100dvh` è già l'altezza corretta. `100vh`/`100lvh` includerebbero l'altezza
+   della status bar (WebKit bug 316008) rendendo lo shell scrollabile. */
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  color: #ffffff;
+}
+
+/* iOS Safari gives date/time inputs a native intrinsic size (they render as
+   inline-flex) that ignores width: 100%, letting the field overflow its card
+   on narrow screens. min-width: 0 alone is not enough there: the native
+   appearance must be reset so the intrinsic size stops winning. The native
+   drum-roll picker still opens on tap, so usability is unchanged. Scoped to
+   iOS so desktop keeps its calendar icon. */
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+input[type="month"],
+input[type="week"] {
+  min-width: 0;
+}
+
+@supports (-webkit-touch-callout: none) {
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="time"],
+  input[type="month"],
+  input[type="week"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    max-width: 100%;
+    line-height: 1.25;
+    overflow: hidden;
+  }
+
+  input[type="date"]::-webkit-date-and-time-value,
+  input[type="datetime-local"]::-webkit-date-and-time-value,
+  input[type="time"]::-webkit-date-and-time-value,
+  input[type="month"]::-webkit-date-and-time-value,
+  input[type="week"]::-webkit-date-and-time-value {
+    text-align: start;
+    min-height: 1.4em;
+  }
+}
+
+/* The display face carries the personality — bold, tight, modern. */
+.font-display {
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-optical-sizing: auto;
+}
+
+/* Small caps-style label used across the interface. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frosted look without backdrop-filter: a translucent dark panel reads as
+   "glass" over the backdrop, but costs nothing per frame on mobile. */
+@utility glass {
+  background-color: color-mix(in srgb, var(--color-canvas) 84%, transparent);
+}
+
+@utility glass-card {
+  background-color: color-mix(in srgb, var(--color-surface) 94%, transparent);
+  background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0));
+  border: 1px solid var(--color-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 24px 60px -34px rgba(0, 0, 0, 0.95);
+}
+
+@utility perspective-1000 {
+  perspective: 1000px;
+}
+
+@utility perspective-600 {
+  perspective: 600px;
+}
+
+/* A 1px conic-gradient hairline that hugs the rounded edge of a panel.
+   Static (no animation) so it costs nothing per frame. */
+.hero-ring {
+  position: relative;
+}
+
+.hero-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from 150deg,
+    rgba(201, 242, 77, 0) 0deg,
+    rgba(201, 242, 77, 0.55) 55deg,
+    rgba(143, 125, 255, 0.5) 150deg,
+    rgba(255, 184, 107, 0.32) 220deg,
+    rgba(201, 242, 77, 0) 320deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* Logo decorativo sullo sfondo. */
+.backdrop-mark {
+  opacity: 0.065;
+}
+
+.backdrop-drift {
+  animation: backdrop-drift 64s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes backdrop-drift {
+  0% {
+    transform: translate(-26vw, 18vh) rotate(-7deg) scale(1);
+  }
+  25% {
+    transform: translate(22vw, -16vh) rotate(5deg) scale(1.06);
+  }
+  50% {
+    transform: translate(28vw, 22vh) rotate(-3deg) scale(0.97);
+  }
+  75% {
+    transform: translate(-18vw, -22vh) rotate(7deg) scale(1.04);
+  }
+  100% {
+    transform: translate(-26vw, 18vh) rotate(-7deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
