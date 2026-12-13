@@ -8,7 +8,7 @@ export function Backdrop() {
       <div className="absolute inset-0 grid place-items-center">
         <div className="backdrop-mark">
           <img
-            src="/backdrop-mark.webp"
+            src="/favicon.svg"
             alt=""
             draggable={false}
             className="backdrop-drift w-[min(78vmin,860px)] max-w-none select-none"
